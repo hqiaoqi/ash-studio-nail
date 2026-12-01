@@ -31,6 +31,13 @@
 <section class="section contact" id="contact"><div class="inner contact-box"><div><div class="eyebrow">Contact & booking</div><h2>預留一段時間，<br>給自己的指尖。</h2><p>透過 LINE、Instagram 或 Facebook 與我們聯繫，<br>告訴我們想做的款式與喜歡的風格，也歡迎附上參考圖片。<br><br>收到訊息後，我們會協助確認可預約時段，待雙方確認後，預約即完成。<br>希望很快能為您打造專屬的指尖美感。</p></div><div><a class="btn" href="#">LINE 預約（待設定）</a><a class="btn" href="#">Instagram（待設定）</a><a class="btn" href="#">Facebook（待設定）</a></div></div></section>
 </main><footer class="footer">© 2026 ASH STUDIO NAIL · All rights reserved.</footer>
 <script>
-window.addEventListener('load',()=>{if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0);});
+(function(){
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  function goTop(){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;}
+  goTop();
+  document.addEventListener('DOMContentLoaded',goTop);
+  window.addEventListener('load',goTop);
+  window.addEventListener('pageshow',goTop);
+})();
 </script>
 </body></html>
