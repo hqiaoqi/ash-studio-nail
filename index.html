@@ -22,7 +22,29 @@ html.motion-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
 .placeholder:hover{transform:translateY(-4px) scale(1.015)}.card:hover,.service:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(39,51,45,.07)}
 .btn:hover{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.faq .section-head .eyebrow{display:flex;align-items:center;gap:16px}.faq .section-head .eyebrow:before{content:"";display:block;width:46px;height:1px;background:#b7a184;flex-shrink:0}.price-layout{display:grid;grid-template-columns:.65fr 1.35fr;gap:70px;align-items:start}.price-intro{position:sticky;top:40px}.price-intro h2{font-size:clamp(36px,4vw,58px);line-height:1.25;margin:30px 0}.price-intro p{font-size:15px;line-height:2;color:var(--muted)}.price-list{border:0;display:flex;flex-direction:column;gap:2px}.price-row{padding:18px 10px;background:rgba(255,255,255,.30);border:0}.price-row:nth-child(even){background:rgba(190,207,192,.22)}.price-title{display:flex;align-items:baseline;gap:10px;font-family:"Noto Serif TC",serif;font-size:21px}.price-title strong{font-weight:400;color:var(--green);white-space:nowrap;font-size:19px}.price-dots{display:block;flex:1;min-width:12px;border-bottom:1px dotted #8fa493;transform:translateY(-4px)}.price-row p{font-size:14px;color:var(--muted);line-height:1.8;margin:8px 0 0}.price-section{background:#dce5dc}@media(max-width:800px){.price-layout{grid-template-columns:1fr;gap:35px}.price-intro{position:static}.price-title{font-size:18px;gap:8px}.price-title strong{font-size:16px}.price-row{padding:18px 10px}}</style></head>
+.faq .section-head .eyebrow{display:flex;align-items:center;gap:16px}.faq .section-head .eyebrow:before{content:"";display:block;width:46px;height:1px;background:#b7a184;flex-shrink:0}.price-layout{display:grid;grid-template-columns:.65fr 1.35fr;gap:70px;align-items:start}.price-intro{position:sticky;top:40px}.price-intro h2{font-size:clamp(36px,4vw,58px);line-height:1.25;margin:30px 0}.price-intro p{font-size:15px;line-height:2;color:var(--muted)}.price-list{border:0;display:flex;flex-direction:column;gap:2px}.price-row{padding:18px 10px;background:rgba(255,255,255,.30);border:0}.price-row:nth-child(even){background:rgba(190,207,192,.22)}.price-title{display:flex;align-items:baseline;gap:10px;font-family:"Noto Serif TC",serif;font-size:21px}.price-title strong{font-weight:400;color:var(--green);white-space:nowrap;font-size:19px}.price-dots{display:block;flex:1;min-width:12px;border-bottom:1px dotted #8fa493;transform:translateY(-4px)}.price-row p{font-size:14px;color:var(--muted);line-height:1.8;margin:8px 0 0}.price-section{background:#dce5dc}@media(max-width:800px){.price-layout{grid-template-columns:1fr;gap:35px}.price-intro{position:static}.price-title{font-size:18px;gap:8px}.price-title strong{font-size:16px}.price-row{padding:18px 10px}}</style><script>
+(function(){
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var initialHash = location.hash;
+  function forceTop(){
+    if (initialHash) return;
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  }
+  forceTop();
+  document.addEventListener('DOMContentLoaded', forceTop);
+  window.addEventListener('load', forceTop);
+  window.addEventListener('pageshow', function(){ forceTop(); });
+  requestAnimationFrame(forceTop);
+  setTimeout(forceTop, 0);
+  setTimeout(forceTop, 80);
+  setTimeout(forceTop, 250);
+  setTimeout(forceTop, 600);
+})();
+</script>
+</head>
 <body>
 <header class="topbar"><nav class="nav"><a class="brand" href="#home">ASH STUDIO NAIL</a><div class="links"><a href="#gallery">作品集</a><a href="#price">價目表</a><a href="#services">服務</a><a href="#about">關於</a><a href="#contact">預約</a></div></nav></header>
 <main>
@@ -58,27 +80,5 @@ html.motion-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
 </script>
-<script>
-(function(){
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  function resetInitialPosition(){
-    if (location.hash) return;
-    const html = document.documentElement;
-    const previous = html.style.scrollBehavior;
-    html.style.scrollBehavior = 'auto';
-    window.scrollTo(0, 0);
-    html.scrollTop = 0;
-    document.body.scrollTop = 0;
-    requestAnimationFrame(function(){
-      window.scrollTo(0, 0);
-      html.scrollTop = 0;
-      html.style.scrollBehavior = previous;
-    });
-  }
-  window.addEventListener('load', resetInitialPosition, {once:true});
-  window.addEventListener('pageshow', function(event){
-    if (!event.persisted) resetInitialPosition();
-  });
-})();
-</script>
+
 </body></html>
