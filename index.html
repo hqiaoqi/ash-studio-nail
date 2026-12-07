@@ -26,6 +26,7 @@ html.motion-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
 (function(){
   var root=document.documentElement;
   if('scrollRestoration' in history) history.scrollRestoration='manual';
+  if(location.hash){ history.replaceState(null,document.title,location.pathname+location.search); }
   function goTop(){
     root.style.scrollBehavior='auto';
     root.scrollTop=0;
