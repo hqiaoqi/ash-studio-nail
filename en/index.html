@@ -22,7 +22,24 @@ html.motion-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
 .placeholder:hover{transform:translateY(-4px) scale(1.015)}.card:hover,.service:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(39,51,45,.07)}
 .btn:hover{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.faq .section-head .eyebrow{display:flex;align-items:center;gap:16px}.faq .section-head .eyebrow:before{content:"";display:block;width:46px;height:1px;background:#b7a184;flex-shrink:0}.price-layout{display:grid;grid-template-columns:.65fr 1.35fr;gap:70px;align-items:start}.price-intro{position:sticky;top:40px}.price-intro h2{font-size:clamp(36px,4vw,58px);line-height:1.25;margin:30px 0}.price-intro p{font-size:15px;line-height:2;color:var(--muted)}.price-list{border:0;display:flex;flex-direction:column;gap:2px}.price-row{padding:18px 10px;background:rgba(255,255,255,.30);border:0}.price-row:nth-child(even){background:rgba(190,207,192,.22)}.price-title{display:flex;align-items:baseline;gap:10px;font-family:"Playfair Display",serif;font-size:21px}.price-title strong{font-weight:400;color:var(--green);white-space:nowrap;font-size:19px}.price-dots{display:block;flex:1;min-width:12px;border-bottom:1px dotted #8fa493;transform:translateY(-4px)}.price-row p{font-size:14px;color:var(--muted);line-height:1.8;margin:8px 0 0}.price-section{background:#dce5dc}@media(max-width:800px){.price-layout{grid-template-columns:1fr;gap:35px}.price-intro{position:static}.price-title{font-size:18px;gap:8px}.price-title strong{font-size:16px}.price-row{padding:18px 10px}}.contact-map-wrap{width:100%;margin-top:58px}.contact-map-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:15px;color:#f7f6f1;font-size:13px;letter-spacing:.05em}.contact-map{width:100%;height:340px;overflow:hidden;border:1px solid rgba(220,229,220,.25);background:#dce5dc}.contact-map iframe{width:100%;height:100%;border:0;display:block}.contact-map-caption{font-size:11px!important;color:#c1d0c4!important;margin:10px 0 0!important;letter-spacing:.03em}@media(max-width:600px){.contact-map-wrap{margin-top:42px}.contact-map{height:280px}.contact-map-heading{align-items:flex-start;flex-direction:column;gap:8px}}</style><script>
+.faq .section-head .eyebrow{display:flex;align-items:center;gap:16px}.faq .section-head .eyebrow:before{content:"";display:block;width:46px;height:1px;background:#b7a184;flex-shrink:0}.price-layout{display:grid;grid-template-columns:.65fr 1.35fr;gap:70px;align-items:start}.price-intro{position:sticky;top:40px}.price-intro h2{font-size:clamp(36px,4vw,58px);line-height:1.25;margin:30px 0}.price-intro p{font-size:15px;line-height:2;color:var(--muted)}.price-list{border:0;display:flex;flex-direction:column;gap:2px}.price-row{padding:18px 10px;background:rgba(255,255,255,.30);border:0}.price-row:nth-child(even){background:rgba(190,207,192,.22)}.price-title{display:flex;align-items:baseline;gap:10px;font-family:"Playfair Display",serif;font-size:21px}.price-title strong{font-weight:400;color:var(--green);white-space:nowrap;font-size:19px}.price-dots{display:block;flex:1;min-width:12px;border-bottom:1px dotted #8fa493;transform:translateY(-4px)}.price-row p{font-size:14px;color:var(--muted);line-height:1.8;margin:8px 0 0}.price-section{background:#dce5dc}@media(max-width:800px){.price-layout{grid-template-columns:1fr;gap:35px}.price-intro{position:static}.price-title{font-size:18px;gap:8px}.price-title strong{font-size:16px}.price-row{padding:18px 10px}}.contact-map-wrap{width:100%;margin-top:58px}.contact-map-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:15px;color:#f7f6f1;font-size:13px;letter-spacing:.05em}.contact-map{width:100%;height:340px;overflow:hidden;border:1px solid rgba(220,229,220,.25);background:#dce5dc}.contact-map iframe{width:100%;height:100%;border:0;display:block}.contact-map-caption{font-size:11px!important;color:#c1d0c4!important;margin:10px 0 0!important;letter-spacing:.03em}@media(max-width:600px){.contact-map-wrap{margin-top:42px}.contact-map{height:280px}.contact-map-heading{align-items:flex-start;flex-direction:column;gap:8px}}
+/* Extra micro-interactions: restrained motion for a polished studio feel */
+.links a{position:relative;padding:5px 0}
+.links a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--green);transition:right .28s ease}
+.links a:hover:after{right:0}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:-50%;left:-65%;width:35%;height:200%;background:rgba(255,255,255,.18);transform:rotate(22deg);transition:left .55s ease}
+.btn:hover:after{left:135%}
+.work-image{transition:transform .45s cubic-bezier(.2,.65,.3,1),filter .45s ease}
+.work-item:hover .work-image{transform:translateY(-4px) scale(1.018);filter:saturate(1.07)}
+.contact-icon{transition:transform .3s ease,background-color .3s ease}
+.contact-link:hover .contact-icon{transform:translateY(-3px) scale(1.05);background:#dce5dc}
+.contact-map{transition:box-shadow .35s ease,transform .35s ease}
+.contact-map:hover{transform:translateY(-3px);box-shadow:0 16px 35px rgba(0,0,0,.16)}
+.footer .studio-credit a{transition:opacity .25s ease}
+.footer .studio-credit a:hover{opacity:.7}
+@media(prefers-reduced-motion:reduce){.links a:after,.btn:after,.work-image,.contact-icon,.contact-map,.footer .studio-credit a{transition:none!important}}
+</style><script>
 (function(){
   var root=document.documentElement;
   if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -67,7 +84,7 @@ html.motion-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
 <script>
 (function(){
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets='.hero>div:first-child,.hero-art-wrap,.section-head,.work-item,.price-intro,.price-row,.service,.about-box,.about>div:last-child,.faq details,.contact-box';
+  const targets='.hero>div:first-child,.hero-art-wrap,.section-head,.work-item,.price-intro,.price-row,.service,.experience-grid article,.about-box,.about>div:last-child,.faq details,.contact-box,.contact-map-wrap,.footer';
   function setup(){
     const items=[...document.querySelectorAll(targets)];
     if(reduce||!('IntersectionObserver' in window)){items.forEach(el=>el.classList.add('is-visible'));return;}
